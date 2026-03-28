@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Notificación PRO</title>
+
+<style>
+  body {
+    margin: 0;
+    background: #0a0a0a;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    margin-top: 100px;
+  }
+
+  button {
+    padding: 15px 25px;
+    font-size: 18px;
+    background: lime;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  /* Notificación falsa */
+  .fakeNotif {
+    position: fixed;
+    top: 20px;
+    right: -300px;
+    width: 250px;
+    background: #222;
+    border-left: 5px solid lime;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px black;
+    transition: 0.5s;
+  }
+</style>
+</head>
+<body>
+
+<h1>🔔 Notificaciones</h1>
+<button onclick="notificar()">Enviar</button>
+
+<div id="fake" class="fakeNotif"></div>
+
+<script>
+function notificar() {
+
+  // Si soporta notificaciones reales
+  if ("Notification" in window) {
+
+    if (Notification.permission === "granted") {
+      new Notification("👀 Hola", {
+        body: "Esto es una notificación real"
+      });
+      return;
+    }
+
+    if (Notification.permission !== "denied") {
+      Notification.requestPermission().then(p => {
+        if (p === "granted") {
+          new Notification("🔥 Activado", {
+            body: "Ahora sí funciona"
+          });
+        } else {
+          fakeNotif();
+        }
+      });
+      return;
+    }
+  }
+
+  // Si no funciona → falsa
+  fakeNotif();
+}
+
+// Notificación falsa SIEMPRE funciona
+function fakeNotif() {
+  const box = document.getElementById("fake");
+  box.innerHTML = "<b>Notificación</b><br>Hola";
+
+  box.style.right = "20px";
+
+  setTimeout(() => {
+    box.style.right = "-300px";
+  }, 3000);
+}
+</script>
+
+</body>
+</html>
